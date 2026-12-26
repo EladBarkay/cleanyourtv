@@ -151,6 +151,11 @@
     <string name="race_countdown_days">%1$d ימ׳ %2$d שע׳</string>
     <string name="last_opened">פתיחה אחרונה: %1$s</string>
     <string name="game_live">בשידור חי עכשיו</string>
+    <string name="now_previous">הקודם</string>
+    <string name="now_play">ניגון</string>
+    <string name="now_pause">השהיה</string>
+    <string name="now_next">הבא</string>
+    <string name="now_last_played">הושמע לאחרונה · %1$s</string>
     <string name="clock_format_system">מערכת</string>
     <string name="clock_format_12">12 שעות</string>
     <string name="clock_format_24">24 שעות</string>

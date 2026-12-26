@@ -182,6 +182,16 @@
             android:visibility="gone" />
     </LinearLayout>
 
+    <!-- now_playing: the player between the clock and the dock, placed in code (NowPlaying). Under the grid, so the
+         tiles pass over it, and never inflated with the key off. Mirrored: under the clock on the right. -->
+    <ViewStub
+        android:id="@+id/nowPlaying"
+        android:layout="@layout/now_playing"
+        android:layout_width="560dp"
+        android:layout_height="88dp"
+        android:layout_gravity="top|right"
+        android:layout_marginEnd="56dp" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
