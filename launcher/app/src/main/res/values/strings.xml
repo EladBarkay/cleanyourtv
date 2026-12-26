@@ -157,6 +157,12 @@
     <string name="last_opened">Last opened %1$s</string>
     <!-- game_day: a game on now, in the race panel. -->
     <string name="game_live">Live now</string>
+    <!-- now_playing: the player's buttons, for a screen reader; the line over a title nothing plays any more. -->
+    <string name="now_previous">Previous</string>
+    <string name="now_play">Play</string>
+    <string name="now_pause">Pause</string>
+    <string name="now_next">Next</string>
+    <string name="now_last_played">Last played · %1$s</string>
     <string name="clock_format_system">System</string>
     <string name="clock_format_12">12-hour</string>
     <string name="clock_format_24">24-hour</string>

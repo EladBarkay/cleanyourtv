@@ -228,7 +228,8 @@
         <!-- The remote's Input button (KEYCODE_TV or KEYCODE_TV_INPUT) opens the input switcher, and input_key_keycodes and
          app_keys (config.xml or a theme) bring back other remote buttons; see InputKeyService. -->
         <!-- Bound again by the system after a force stop, which restarts Home on firmware that kills
-             third-party apps (TCL tc8000_ay30a2). It reads no notification.
+             third-party apps (TCL tc8000_ay30a2). Its approval also lets now_playing list the media
+             sessions of other apps. It reads no notification.
              cmd notification allow_listener com.gathin.tvhome/.GuardRevival -->
         <service
             android:name=".GuardRevival"

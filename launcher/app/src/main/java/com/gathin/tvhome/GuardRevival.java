@@ -11,14 +11,16 @@ import android.service.notification.NotificationListenerService;
  * Starts this launcher's process after the firmware has killed it.
  *
  * A notification listener keeps its approval across a force stop, and the system binds it again
- * once the process is gone. That rebind is what brings Home back on TCL and Xiaomi. No notification
- * is read. Enable with {@code cmd notification allow_listener com.gathin.tvhome/.GuardRevival}.
+ * once the process is gone. That rebind is what brings Home back on TCL and Xiaomi. The same approval
+ * is what lets {@link NowPlaying} (now_playing) list other apps' media sessions. Android hands an
+ * approved listener every notification; this one reads, stores and logs none. Enable with {@code cmd notification allow_listener com.gathin.tvhome/.GuardRevival}.
  */
 public class GuardRevival extends NotificationListenerService {
     private BroadcastReceiver unlocked;
 
     @Override
     public void onListenerConnected() {
+        NowPlaying.accessChanged(true);
         UserManager users = getSystemService(UserManager.class);
         if (users != null && !users.isUserUnlocked()) {
             if (unlocked != null) return;
@@ -37,6 +39,11 @@ public class GuardRevival extends NotificationListenerService {
             return;
         }
         GuardKeep.ensureHomeKey(this);
+    }
+
+    @Override
+    public void onListenerDisconnected() {
+        NowPlaying.accessChanged(false);
     }
 
     private void stopWaiting() {

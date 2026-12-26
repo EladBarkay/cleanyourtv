@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- now_playing: the player between the clock and the dock, inflated only when the key is on (NowPlaying, which
+     also mirrors it for the Hebrew Home). It takes focus only while NowPlaying lets it. The texts use gravity left,
+     like the header's, so a Hebrew title in an English Home stays beside the cover; its letters still run right to
+     left, since Android takes the direction from the text. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/pill_bg"
+    android:descendantFocusability="blocksDescendants"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="12dp">
+
+    <ImageView
+        android:id="@+id/nowArt"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:importantForAccessibility="no" />
+
+    <LinearLayout
+        android:id="@+id/nowTexts"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="14dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- The app, or "Last played" and the app. -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@string/font_medium"
+            android:gravity="left"
+            android:singleLine="true"
+            android:textColor="#A6FFFFFF"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@string/font_medium"
+            android:gravity="left"
+            android:singleLine="true"
+            android:textColor="#FFFFFFFF"
+            android:textSize="18sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@string/font_regular"
+            android:gravity="left"
+            android:singleLine="true"
+            android:textColor="#D9FFFFFF"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/nowControls"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <!-- Next, mirrored. -->
+        <TextView
+            style="@style/TopButtonIcon"
+            android:contentDescription="@string/now_previous"
+            android:drawableStart="@drawable/ic_next"
+            android:scaleX="-1" />
+
+        <TextView
+            style="@style/TopButtonIcon"
+            android:contentDescription="@string/now_play"
+            android:drawableStart="@drawable/ic_play" />
+
+        <TextView
+            style="@style/TopButtonIcon"
+            android:contentDescription="@string/now_next"
+            android:drawableStart="@drawable/ic_next" />
+
+        <TextView
+            style="@style/TopButtonIcon"
+            android:contentDescription="@string/library_open"
+            android:drawableStart="@drawable/ic_open" />
+    </LinearLayout>
+</LinearLayout>
